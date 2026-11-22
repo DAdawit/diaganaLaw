@@ -1,0 +1,537 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Diagana Law — shared styles & interactive animations */
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: 'Inter', sans-serif;
+  color: #0A0A0A;
+  background-color: #FFFFFF;
+  overflow-x: hidden;
+}
+
+.font-serif {
+  font-family: 'Fraunces', serif;
+}
+
+.font-mono {
+  font-family: 'JetBrains Mono', monospace;
+}
+
+/* Scroll Progress Bar */
+#scroll-progress {
+  position: fixed;
+  top: 0;
+  left: 0;
+  height: 3px;
+  width: 100%;
+  background: linear-gradient(90deg, #111E36 0%, #1F3358 50%, #8C9BB8 100%);
+  z-index: 9999;
+  transform-origin: left;
+}
+
+/* Eyebrow / node labels */
+.eyebrow {
+  font-family: 'JetBrains Mono', monospace;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  font-size: 0.72rem;
+  font-weight: 500;
+}
+
+/* Hairline rule */
+.hr-line {
+  border-color: #D8DCE3;
+}
+
+/* Nav link active page underline style */
+.nav-link {
+  position: relative;
+  display: inline-block;
+  border-bottom: 2px solid transparent;
+  transition: border-color 0.25s ease, color 0.25s ease, transform 0.2s ease;
+}
+.nav-link:hover {
+  border-bottom-color: #1F3358;
+  color: #1F3358;
+  transform: translateY(-1px);
+}
+.nav-link.active,
+.nav-link[aria-current="page"],
+header nav a.active,
+header nav a[aria-current="page"] {
+  color: #1F3358 !important;
+  font-weight: 600 !important;
+  border-bottom: 2px solid #1F3358 !important;
+}
+
+#mobile-menu nav a.active,
+#mobile-menu nav a[aria-current="page"] {
+  color: #1F3358 !important;
+  font-weight: 600 !important;
+  text-decoration: underline !important;
+  text-underline-offset: 6px !important;
+  text-decoration-thickness: 2px !important;
+}
+
+/* Buttons with shimmer sweep & lift */
+.btn-primary {
+  position: relative;
+  overflow: hidden;
+  background-color: #1F3358;
+  color: #FFFFFF;
+  transition: background-color 0.25s ease, transform 0.2s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.25s ease;
+  box-shadow: 0 2px 6px rgba(17, 30, 54, 0.12);
+}
+.btn-primary::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 60%;
+  height: 100%;
+  background: linear-gradient(120deg, transparent, rgba(255, 255, 255, 0.22), transparent);
+  transition: left 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+  pointer-events: none;
+}
+.btn-primary:hover::after {
+  left: 140%;
+}
+.btn-primary:hover {
+  background-color: #111E36;
+  transform: translateY(-2px);
+  box-shadow: 0 12px 28px -6px rgba(17, 30, 54, 0.45);
+}
+
+.btn-outline {
+  position: relative;
+  overflow: hidden;
+  border: 1.5px solid #1F3358;
+  color: #1F3358;
+  transition: background-color 0.25s ease, color 0.25s ease, transform 0.2s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.25s ease;
+}
+.btn-outline:hover {
+  background-color: #1F3358;
+  color: #FFFFFF;
+  transform: translateY(-2px);
+  box-shadow: 0 10px 22px -8px rgba(31, 51, 88, 0.35);
+}
+
+.btn-white {
+  position: relative;
+  overflow: hidden;
+  background-color: #FFFFFF;
+  color: #111E36;
+  transition: background-color 0.25s ease, transform 0.2s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.25s ease;
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.15);
+}
+.btn-white:hover {
+  background-color: #F4F6FA;
+  transform: translateY(-2px);
+  box-shadow: 0 14px 30px -6px rgba(0, 0, 0, 0.35);
+}
+
+/* Interactive Tags / Credential Pills */
+.tag-pill {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.28rem 0.75rem;
+  border-radius: 2px;
+  font-size: 0.78rem;
+  font-weight: 500;
+  background-color: #F4F6FA;
+  color: #1F3358;
+  border: 1px solid #E8ECF3;
+  transition: all 0.22s cubic-bezier(0.22, 1, 0.36, 1);
+  cursor: default;
+}
+.tag-pill:hover {
+  background-color: #1F3358;
+  color: #FFFFFF;
+  border-color: #1F3358;
+  transform: translateY(-2px);
+  box-shadow: 0 6px 14px -4px rgba(31, 51, 88, 0.3);
+}
+
+/* Card elevation + hover lift + cursor spotlight */
+.card-lift {
+  transition: transform 0.32s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.32s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.32s ease;
+  position: relative;
+}
+.card-lift:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 22px 44px -14px rgba(17, 30, 54, 0.22);
+  border-color: #8C9BB8 !important;
+  z-index: 2;
+}
+
+/* Spotlight overlay inside interactive cards */
+.card-interactive {
+  position: relative;
+  overflow: hidden;
+  --mouse-x: 50%;
+  --mouse-y: 50%;
+}
+.card-interactive::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(500px circle at var(--mouse-x) var(--mouse-y), rgba(31, 51, 88, 0.065), transparent 45%);
+  opacity: 0;
+  transition: opacity 0.35s ease;
+  pointer-events: none;
+}
+.card-interactive:hover::after {
+  opacity: 1;
+}
+
+.card-interactive::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 4px;
+  height: 100%;
+  background: linear-gradient(180deg, #1F3358 0%, #8C9BB8 100%);
+  transform: scaleY(0);
+  transform-origin: top;
+  transition: transform 0.38s cubic-bezier(0.22, 1, 0.36, 1);
+  z-index: 3;
+}
+.card-interactive:hover::before {
+  transform: scaleY(1);
+}
+
+.card-interactive .card-icon {
+  transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), background-color 0.3s ease, color 0.3s ease, box-shadow 0.3s ease;
+}
+.card-interactive:hover .card-icon {
+  transform: scale(1.12) translateY(-2px);
+  background-color: #1F3358 !important;
+  color: #FFFFFF !important;
+  box-shadow: 0 8px 18px -4px rgba(31, 51, 88, 0.4);
+}
+
+.card-interactive .card-arrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  opacity: 0.75;
+  transform: translateX(0);
+  transition: opacity 0.25s ease, transform 0.25s cubic-bezier(0.22, 1, 0.36, 1), color 0.25s ease;
+}
+.card-interactive:hover .card-arrow {
+  opacity: 1;
+  color: #111E36;
+}
+.card-interactive:hover .card-arrow .arrow {
+  transform: translateX(6px);
+}
+.card-arrow .arrow {
+  display: inline-block;
+  transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* Dark Navy Feature Cards (Why Diagana Law, etc.) */
+.navy-card {
+  position: relative;
+  overflow: hidden;
+  background: rgba(31, 51, 88, 0.45);
+  border: 1px solid rgba(140, 155, 184, 0.25);
+  backdrop-filter: blur(8px);
+  transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.35s ease, background-color 0.35s ease, box-shadow 0.35s ease;
+}
+.navy-card::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 3px;
+  background: linear-gradient(90deg, #8C9BB8, #FFFFFF, #8C9BB8);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 0.4s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.navy-card:hover {
+  transform: translateY(-6px);
+  background: rgba(31, 51, 88, 0.72);
+  border-color: rgba(140, 155, 184, 0.6);
+  box-shadow: 0 20px 40px -12px rgba(0, 0, 0, 0.45);
+}
+.navy-card:hover::before {
+  transform: scaleX(1);
+}
+
+/* Subtle Architectural Grid Pattern for Navy Sections & Hero */
+.bg-grid-navy {
+  background-image:
+    linear-gradient(to right, rgba(140, 155, 184, 0.08) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(140, 155, 184, 0.08) 1px, transparent 1px);
+  background-size: 48px 48px;
+}
+.bg-grid-light {
+  background-image:
+    linear-gradient(to right, rgba(31, 51, 88, 0.04) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(31, 51, 88, 0.04) 1px, transparent 1px);
+  background-size: 48px 48px;
+}
+
+/* Highlight pulse when jumping to a service card via anchor */
+@keyframes cardHighlightPulse {
+  0% { box-shadow: 0 0 0 0 rgba(31, 51, 88, 0.55); border-color: #1F3358; }
+  70% { box-shadow: 0 0 0 14px rgba(31, 51, 88, 0); border-color: #1F3358; }
+  100% { box-shadow: 0 0 0 0 rgba(31, 51, 88, 0); }
+}
+.anchor-highlight {
+  animation: cardHighlightPulse 1.4s ease-out 2;
+}
+
+/* Nav gains depth once the page scrolls */
+#site-nav {
+  transition: box-shadow 0.3s ease, border-color 0.3s ease, background-color 0.3s ease;
+}
+#site-nav.scrolled {
+  box-shadow: 0 10px 30px -14px rgba(17, 30, 54, 0.22);
+  background-color: rgba(255, 255, 255, 0.96);
+}
+
+/* Entrance and scroll reveals are managed by components/site-motion.tsx. */
+
+/* Form fields, shared across Contact and Community request forms */
+.field {
+  background: #FFFFFF;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease, transform 0.15s ease;
+}
+.field:focus {
+  border-color: #1F3358;
+  outline: none;
+  box-shadow: 0 0 0 3px rgba(31,51,88,0.12);
+}
+
+/* Network diagram signature motif */
+.diagram-line {
+  stroke: #1F3358;
+  fill: none;
+  vector-effect: non-scaling-stroke;
+}
+.diagram-node-filled {
+  fill: #1F3358;
+}
+
+@keyframes pulse-node {
+  0%, 100% { opacity: 1; transform: scale(1); }
+  50% { opacity: 0.4; transform: scale(1.15); }
+}
+.pulse {
+  animation: pulse-node 3.5s ease-in-out infinite;
+}
+
+/* Portrait decorative frame offset */
+.portrait-frame {
+  position: relative;
+}
+.portrait-frame::before {
+  content: '';
+  position: absolute;
+  inset: 14px -14px -14px 14px;
+  border-radius: 1rem;
+  background: linear-gradient(135deg, #1F3358 0%, #111E36 100%);
+  z-index: 0;
+  transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.portrait-frame:hover::before {
+  transform: translate(6px, 6px);
+}
+
+/* Back to top floating button */
+#back-to-top {
+  position: fixed;
+  bottom: 2rem;
+  right: 2rem;
+  width: 2.85rem;
+  height: 2.85rem;
+  border-radius: 9999px;
+  background-color: #1F3358;
+  color: #FFFFFF;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 10px 25px -5px rgba(17, 30, 54, 0.45);
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(12px);
+  transition: opacity 0.3s ease, transform 0.3s cubic-bezier(0.22, 1, 0.36, 1), background-color 0.2s ease, visibility 0.3s;
+  z-index: 40;
+  cursor: pointer;
+}
+#back-to-top.visible {
+  opacity: 1;
+  visibility: visible;
+  transform: translateY(0);
+}
+#back-to-top:hover {
+  background-color: #111E36;
+  transform: translateY(-3px);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .pulse { animation: none; }
+  html { scroll-behavior: auto; }
+}
+
+/* Focus visibility */
+a:focus-visible, button:focus-visible {
+  outline: 2px solid #1F3358;
+  outline-offset: 3px;
+}
+
+/* Mobile menu */
+#mobile-menu {
+  transition: max-height 0.3s ease;
+  overflow-y: auto;
+}
+
+/* ============================================================
+   MICRO-INTERACTIONS
+   ============================================================ */
+
+/* Arrow-nudge links: wrap the arrow glyph in <span class="arrow">→</span> */
+.link-arrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+.link-arrow .arrow {
+  display: inline-block;
+  transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.link-arrow:hover .arrow {
+  transform: translateX(5px);
+}
+
+/* Button press feedback */
+.btn-primary:active,
+.btn-outline:active,
+.btn-white:active {
+  transform: translateY(0) scale(0.97);
+  transition-duration: 0.1s;
+}
+
+/* Image hover zoom: wrap <img> in a parent with .img-zoom and overflow-hidden */
+.img-zoom {
+  overflow: hidden;
+}
+.img-zoom img {
+  transition: transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.img-zoom:hover img {
+  transform: scale(1.05);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .link-arrow .arrow,
+  .img-zoom img,
+  .card-interactive::before,
+  .card-interactive .card-icon,
+  .card-interactive .card-arrow {
+    transition: none !important;
+  }
+}
+
+/* ============================================================
+   HERO ENTRANCE + FLOATING SHAPES
+   ============================================================ */
+
+.hero-float {
+  animation: heroFloat 7s ease-in-out infinite;
+}
+.hero-float-slow {
+  animation: heroFloat 10s ease-in-out infinite;
+  animation-delay: -3s;
+}
+@keyframes heroFloat {
+  0%, 100% { transform: translate(0, 0) rotate(0deg); }
+  50% { transform: translate(0, -14px) rotate(3deg); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero-in {
+    opacity: 1 !important;
+    transform: none !important;
+    animation: none !important;
+  }
+  .hero-float, .hero-float-slow {
+    animation: none !important;
+  }
+}
+
+/* ============================================================
+   PAGE TRANSITIONS
+   ============================================================ */
+
+@view-transition {
+  navigation: auto;
+}
+
+#mobile-menu { max-height: 0; }
+#mobile-menu[data-open="true"] { max-height: calc(100dvh - 5rem); }
+
+/* Smooth navy lighting and a restrained architectural grid. */
+.inner-page-hero {
+  isolation: isolate;
+  background-color: #101c32;
+  background-image:
+    radial-gradient(ellipse at 88% 12%, rgba(82, 116, 162, 0.32), transparent 58%),
+    radial-gradient(ellipse at 52% 120%, rgba(37, 70, 110, 0.3), transparent 65%),
+    linear-gradient(115deg, #0d182b 0%, #152640 60%, #203653 100%);
+}
+
+.inner-page-hero::before,
+.inner-page-hero::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: -1;
+}
+
+.inner-page-hero::before {
+  background-image:
+    linear-gradient(rgba(180, 201, 226, 0.07) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(180, 201, 226, 0.07) 1px, transparent 1px);
+  background-size: 80px 80px;
+  mask-image: linear-gradient(90deg, transparent 25%, #000 100%);
+}
+
+.inner-page-hero::after {
+  background-image:
+    radial-gradient(circle at 88% 48%, transparent 0 179px, rgba(190, 210, 235, 0.12) 180px, transparent 181px),
+    radial-gradient(circle at 88% 48%, transparent 0 259px, rgba(190, 210, 235, 0.08) 260px, transparent 261px),
+    radial-gradient(circle at 88% 48%, transparent 0 339px, rgba(190, 210, 235, 0.05) 340px, transparent 341px);
+  mask-image: linear-gradient(90deg, transparent 45%, #000 85%);
+}
+
+
+@media (max-width: 639px) {
+  .inner-page-hero::before { background-size: 56px 56px; opacity: 0.65; }
+  .inner-page-hero::after { opacity: 0.45; }
+}
+
+/* Keep enhanced content readable when printing or motion preferences change. */
+@media print, (prefers-reduced-motion: reduce) {
+  [data-motion-state] {
+    opacity: 1 !important;
+    translate: none !important;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .anchor-highlight { animation: none; }
+  #mobile-menu { transition: none; }
+}
