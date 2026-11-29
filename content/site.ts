@@ -13,6 +13,10 @@ export const site = {
 export const emailHref = `mailto:${site.email}`;
 export const locationLabel = `${site.address.city}, ${site.address.region}`;
 export const navigation = [
-  ['/', 'Home'], ['/attorney', 'Attorney'], ['/services', 'Services'],
-  ['/community', 'Community'], ['/insights', 'Insights'], ['/contact', 'Contact'],
+  ['/', { en: 'Home', fr: 'Accueil' }],
+  ['/attorney', { en: 'Attorney', fr: 'Avocate' }],
+  ['/services', { en: 'Services', fr: 'Services' }],
+  ['/community', { en: 'Community', fr: 'Communauté' }],
+  ['/insights', { en: 'Insights', fr: 'Analyses' }],
+  ['/contact', { en: 'Contact', fr: 'Contact' }],
 ] as const;

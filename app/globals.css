@@ -150,6 +150,9 @@ header nav a[aria-current="page"] {
   transition: all 0.22s cubic-bezier(0.22, 1, 0.36, 1);
   cursor: default;
 }
+a.tag-pill {
+  cursor: pointer;
+}
 .tag-pill:hover {
   background-color: #1F3358;
   color: #FFFFFF;
@@ -203,7 +206,9 @@ header nav a[aria-current="page"] {
   transition: transform 0.38s cubic-bezier(0.22, 1, 0.36, 1);
   z-index: 3;
 }
-.card-interactive:hover::before {
+.card-interactive:hover::before,
+.card-interactive.anchor-highlight::before,
+.card-interactive:target::before {
   transform: scaleY(1);
 }
 
