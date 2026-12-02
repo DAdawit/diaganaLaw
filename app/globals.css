@@ -486,7 +486,7 @@ a:focus-visible, button:focus-visible {
 }
 
 #mobile-menu { max-height: 0; }
-#mobile-menu[data-open="true"] { max-height: calc(100dvh - 5rem); }
+#mobile-menu[data-open="true"] { max-height: calc(100dvh - 3.5rem); }
 
 /* Smooth navy lighting and a restrained architectural grid. */
 .inner-page-hero {

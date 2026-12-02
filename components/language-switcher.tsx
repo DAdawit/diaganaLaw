@@ -1,6 +1,6 @@
 'use client';
 
-import { useEffect, useRef, useState } from 'react';
+import { useEffect, useId, useRef, useState } from 'react';
 import useAppStore, { type Language } from '@/store/useAppStore';
 
 const LANGUAGE_OPTIONS: readonly { value: Language; label: string; short: string; flag: string }[] = [
@@ -14,8 +14,11 @@ export default function LanguageSwitcher({ className = '' }: { className?: strin
   const [open, setOpen] = useState(false);
   const containerRef = useRef<HTMLDivElement>(null);
   const buttonRef = useRef<HTMLButtonElement>(null);
+  const optionRefs = useRef<(HTMLButtonElement | null)[]>([]);
+  const listboxId = useId();
 
   const current = LANGUAGE_OPTIONS.find((opt) => opt.value === language) ?? LANGUAGE_OPTIONS[0];
+  const across = language === 'fr';
 
   useEffect(() => {
     if (!open) return;
@@ -41,20 +44,47 @@ export default function LanguageSwitcher({ className = '' }: { className?: strin
     };
   }, [open]);
 
+  useEffect(() => {
+    if (!open) return;
+    const index = LANGUAGE_OPTIONS.findIndex((option) => option.value === language);
+    optionRefs.current[index < 0 ? 0 : index]?.focus();
+  }, [open, language]);
+
   const handleSelect = (value: Language) => {
     setLanguage(value);
     setOpen(false);
+    buttonRef.current?.focus();
+  };
+
+  const handleListKeyDown = (event: React.KeyboardEvent<HTMLDivElement>) => {
+    if (!open) return;
+    const count = LANGUAGE_OPTIONS.length;
+    const currentIndex = optionRefs.current.findIndex((option) => option === document.activeElement);
+
+    if (event.key === 'ArrowDown' || event.key === 'ArrowUp') {
+      event.preventDefault();
+      const step = event.key === 'ArrowDown' ? 1 : -1;
+      const next = currentIndex < 0 ? (step === 1 ? 0 : count - 1) : (currentIndex + step + count) % count;
+      optionRefs.current[next]?.focus();
+    } else if (event.key === 'Home') {
+      event.preventDefault();
+      optionRefs.current[0]?.focus();
+    } else if (event.key === 'End') {
+      event.preventDefault();
+      optionRefs.current[count - 1]?.focus();
+    }
   };
 
   return (
-    <div ref={containerRef} className={`relative inline-block text-left ${className}`}>
+    <div ref={containerRef} className={`relative inline-block text-left ${className}`} onKeyDown={handleListKeyDown}>
       <button
         ref={buttonRef}
         type="button"
         onClick={() => setOpen((prev) => !prev)}
         aria-haspopup="listbox"
         aria-expanded={open}
-        aria-label={language === 'fr' ? 'Sélectionner la langue' : 'Select language'}
+        aria-controls={listboxId}
+        aria-label={across ? 'Sélectionner la langue' : 'Select language'}
         className="inline-flex items-center gap-2 rounded-sm border hr-line bg-white hover:bg-navy-50/70 px-2.5 py-2 text-xs font-mono font-semibold text-navy-900 transition-colors"
       >
         <img src={current.flag} alt="" aria-hidden="true" className="w-4 h-3 object-cover rounded-[1px]" />
@@ -73,16 +103,21 @@ export default function LanguageSwitcher({ className = '' }: { className?: strin
 
       {open && (
         <ul
+          id={listboxId}
           role="listbox"
-          aria-label={language === 'fr' ? 'Langues disponibles' : 'Available languages'}
+          aria-label={across ? 'Langues disponibles' : 'Available languages'}
           className="absolute right-0 mt-1.5 w-36 rounded-sm border hr-line bg-white shadow-lg py-1 z-50"
         >
-          {LANGUAGE_OPTIONS.map((option) => {
+          {LANGUAGE_OPTIONS.map((option, index) => {
             const active = option.value === language;
             return (
-              <li key={option.value} role="option" aria-selected={active}>
+              <li key={option.value} role="none">
                 <button
+                  ref={(element) => { optionRefs.current[index] = element; }}
                   type="button"
+                  role="option"
+                  aria-selected={active}
+                  tabIndex={active ? 0 : -1}
                   onClick={() => handleSelect(option.value)}
                   className={`w-full flex items-center justify-between gap-2 px-3 py-2 text-xs font-medium transition-colors ${
                     active

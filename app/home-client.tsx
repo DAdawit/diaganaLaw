@@ -31,7 +31,7 @@ export default function HomeClient() {
   return (
     <main id="main-content" tabIndex={-1} className="scroll-mt-28">
       <section className="border-b hr-line overflow-hidden bg-gradient-to-br from-navy-50/80 via-white to-navy-50/30 bg-grid-light">
-        <div className="max-w-8xl mx-auto px-6 lg:px-12 pt-28 pb-14 md:pt-32 md:pb-20 grid lg:grid-cols-12 gap-10 items-center">
+        <div className="max-w-8xl mx-auto px-6 lg:px-12 pt-24 pb-14 md:pt-28 md:pb-20 grid lg:grid-cols-12 gap-10 items-center">
           <div className="lg:col-span-6">
             <div className="mb-4 hero-in hero-in-1">
               <div className="inline-flex items-center gap-2.5 bg-navy-50 border border-navy-100 px-3.5 py-1.5 rounded-sm mb-2">
