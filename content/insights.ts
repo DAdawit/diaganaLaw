@@ -101,6 +101,84 @@ export const insightsContent = {
           ],
         },
       },
+      {
+        slug: 'vendor-ai-due-diligence-checklist',
+        id: 'ai',
+        icon: 'technology-policies-governance',
+        category: { en: 'AI Governance', fr: "Gouvernance de l'IA" },
+        title: {
+          en: 'Evaluating Third-Party AI Vendors: Legal Questions to Ask Before Signing',
+          fr: "Évaluer les fournisseurs d'IA : les questions juridiques à poser avant de signer",
+        },
+        description: {
+          en: 'A focused due-diligence framework covering model training rights, confidential data isolation, output ownership, and regulatory compliance in AI software purchases.',
+          fr: "Un cadre d'audit préalable couvrant les droits d'entraînement des modèles, l'isolation des données confidentielles, la propriété des résultats et la conformité réglementaire.",
+        },
+        content: {
+          en: [
+            'Many software vendors now embed generative AI features into existing business tools, sometimes updating their terms of service without drawing attention to how customer data is used.',
+            'Before approving a new AI-enabled vendor, organizations should confirm whether customer inputs or outputs are used to train shared models, how tenant data is isolated, and what warranties or indemnities apply to intellectual property claims.',
+            'Documenting these answers during procurement gives leadership a clear record of risk mitigation and prevents surprises after rollout.',
+          ],
+          fr: [
+            "De nombreux éditeurs intègrent désormais des fonctionnalités d'IA générative dans leurs outils existants, en modifiant parfois leurs conditions d'utilisation sans mettre en évidence l'usage fait des données clients.",
+            "Avant de valider un fournisseur intégrant de l'IA, les organisations doivent vérifier si les données saisies ou générées servent à entraîner des modèles partagés, comment les données sont isolées et quelles garanties ou indemnisations couvrent les risques de propriété intellectuelle.",
+            "Documenter ces vérifications dès la phase d'achat offre à la direction une traçabilité claire de la gestion des risques et évite toute mauvaise surprise après le déploiement.",
+          ],
+        },
+      },
+      {
+        slug: 'public-sector-cybersecurity-vendor-requirements',
+        id: 'public-sector',
+        icon: 'outside-technology-counsel',
+        category: { en: 'Public-Sector Technology', fr: 'Technologies du secteur public' },
+        title: {
+          en: 'Strengthening Cybersecurity Requirements in Municipal Technology Contracts',
+          fr: 'Renforcer les exigences de cybersécurité dans les contrats technologiques municipaux',
+        },
+        description: {
+          en: 'Practical contract clauses that help cities and public agencies align vendor security controls, incident reporting, and data-retention duties with public accountability.',
+          fr: 'Des clauses contractuelles pratiques pour aider les villes et organismes publics à aligner la sécurité des fournisseurs, le signalement des incidents et la conservation des données.',
+        },
+        content: {
+          en: [
+            'Local governments rely on third-party software for permitting, utilities, finance, and resident communications—making vendor security a direct public-service priority.',
+            'Municipal agreements should specify clear encryption standards, prompt incident-notification windows, cooperation duties during forensic investigations, and strict rules for returning or destroying agency data upon termination.',
+            'Embedding baseline security exhibits into standard procurement templates saves negotiation time while raising the security posture across every department.',
+          ],
+          fr: [
+            "Les collectivités locales s'appuient sur des logiciels tiers pour l'urbanisme, les services publics, les finances et la communication avec les citoyens, faisant de la sécurité des fournisseurs une priorité directe de service public.",
+            "Les contrats municipaux doivent définir des normes de chiffrement précises, des délais rapides de notification d'incident, des obligations de coopération lors des investigations et des règles strictes de restitution ou de destruction des données à l'échéance.",
+            "Intégrer des annexes de sécurité de référence dans les modèles d'achat public accélère les négociations tout en renforçant la résilience de chaque service.",
+          ],
+        },
+      },
+      {
+        slug: 'privacy-by-design-data-sharing-agreements',
+        id: 'contracts',
+        icon: 'privacy-data-governance',
+        category: { en: 'Technology Contracts & Data Risk', fr: 'Contrats technologiques et risques' },
+        title: {
+          en: 'What Growing Companies Need to Know Before Sharing Customer Data with Vendors',
+          fr: 'Ce que les entreprises doivent savoir avant de partager des données clients avec des fournisseurs',
+        },
+        description: {
+          en: 'Essential privacy terms, data-minimization practices, and vendor oversight steps organizations should put in place before onboarding third-party software tools.',
+          fr: 'Clauses de confidentialité essentielles, minimisation des données et contrôle des sous-traitants avant d’intégrer de nouveaux outils logiciels.',
+        },
+        content: {
+          en: [
+            "Every third-party platform connected to your customer database expands your organization's privacy footprint. Before integrating a new tool, teams should confirm exactly what data is being shared and why it is needed.",
+            'At a minimum, vendor agreements should restrict secondary uses of your data, prohibit unauthorized data selling or sharing, and require secure deletion or return of data when the relationship ends.',
+            'Building a repeatable onboarding review helps growing companies scale faster without creating avoidable privacy compliance gaps.',
+          ],
+          fr: [
+            "Chaque plateforme tierce connectée à votre base clients élargit l'empreinte de confidentialité de votre organisation. Avant d'intégrer un nouvel outil, les équipes doivent vérifier exactement quelles données sont partagées et pour quelle finalité.",
+            'Au minimum, les contrats fournisseurs doivent interdire toute réutilisation secondaire non autorisée de vos données, proscrire leur vente ou partage illicite, et imposer leur suppression sécurisée ou restitution en fin de contrat.',
+            'Mettre en place une revue d’intégration reproductible permet aux entreprises en croissance d’évoluer plus vite sans créer de failles de conformité évitables.',
+          ],
+        },
+      },
     ],
   },
   consultation: {

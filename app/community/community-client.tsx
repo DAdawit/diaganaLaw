@@ -32,9 +32,9 @@ export default function CommunityClient() {
             </div>
             <div className="img-zoom rounded-2xl overflow-hidden shadow-xl border border-navy-100 aspect-[16/10] bg-navy-50">
               <img
-                src="/community.jpg"
+                src="/img5.png"
                 alt={language === 'fr' ? 'Planification successorale accessible pour les familles' : 'Accessible estate planning for individuals and families'}
-                className="w-full h-full object-cover"
+                className="w-full h-full object-cover object-top"
               />
             </div>
           </div>
@@ -130,9 +130,9 @@ export default function CommunityClient() {
             </div>
             <div className="img-zoom rounded-2xl overflow-hidden shadow-xl border border-navy-100 aspect-[16/10] bg-navy-50">
               <img
-                src="https://images.unsplash.com/photo-1524178232363-1fb2b075b655?auto=format&fit=crop&w=1000&q=75"
+                src="/img3.jpg"
                 alt={language === 'fr' ? 'Atelier et présentation éducative communautaire' : 'Community education workshop and presentation'}
-                className="w-full h-full object-cover"
+                className="w-full h-full object-cover object-right"
               />
             </div>
           </div>

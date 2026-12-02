@@ -12,7 +12,7 @@ body {
   font-family: 'Inter', sans-serif;
   color: #0A0A0A;
   background-color: #FFFFFF;
-  overflow-x: hidden;
+  overflow-x: clip;
 }
 
 .font-serif {
@@ -364,6 +364,7 @@ a.tag-pill {
   border-radius: 9999px;
   background-color: #1F3358;
   color: #FFFFFF;
+  border: 1px solid rgba(255, 255, 255, 0.22);
   display: flex;
   align-items: center;
   justify-content: center;
@@ -372,7 +373,7 @@ a.tag-pill {
   visibility: hidden;
   transform: translateY(12px);
   transition: opacity 0.3s ease, transform 0.3s cubic-bezier(0.22, 1, 0.36, 1), background-color 0.2s ease, visibility 0.3s;
-  z-index: 40;
+  z-index: 50;
   cursor: pointer;
 }
 #back-to-top.visible {

@@ -29,6 +29,7 @@ export const sharedContent = {
       fr: 'Droit des technologies · Gouvernance de l’IA · Cybersécurité · Contrats technologiques · Conseil au secteur public',
     },
     textSite: { en: 'Site', fr: 'Site' },
+    textPractice: { en: 'Practice', fr: 'Domaines' },
     textLegal: { en: 'Legal', fr: 'Mentions légales' },
     downloadTermsAndPrivacyPolicyDocx: {
       en: 'Terms and Privacy Policy.docx',

@@ -14,12 +14,13 @@ export default function SiteEffects() {
     const { signal } = controller;
     const timers: ReturnType<typeof setTimeout>[] = [];
     const onScroll = () => {
-      const top = window.scrollY;
+      const top = window.scrollY || document.documentElement.scrollTop || document.body.scrollTop || 0;
       document.getElementById('site-nav')?.classList.toggle('scrolled', top > 8);
-      back.current?.classList.toggle('visible', top > 420);
+      back.current?.classList.toggle('visible', top > 240);
     };
     onScroll();
     window.addEventListener('scroll', onScroll, { passive: true, signal });
+    document.addEventListener('scroll', onScroll, { capture: true, passive: true, signal });
     document.querySelectorAll<HTMLElement>('.card-interactive').forEach(card => {
       card.addEventListener('mousemove', event => {
         const bounds = card.getBoundingClientRect();

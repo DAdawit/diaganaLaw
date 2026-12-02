@@ -93,60 +93,60 @@ export default function HomeClient() {
         </div>
       </section>
 
-      <section className="bg-navy-900 bg-grid-navy text-white py-24 border-b border-navy-700 reveal">
+      <section className="bg-navy-900 bg-grid-navy text-white py-20 border-b border-navy-700 reveal">
         <div className="max-w-8xl mx-auto px-6 lg:px-12">
-          <div className="max-w-2xl mb-16">
-            <p className="eyebrow text-navy-300 mb-4">{t(homeContent.whyDiagana.textWhyDiaganaLaw)}</p>
+          <div className="max-w-2xl mb-12">
+            <p className="eyebrow text-navy-300 mb-3">{t(homeContent.whyDiagana.textWhyDiaganaLaw)}</p>
             <h2 className="font-serif text-3xl sm:text-4xl text-white">{t(homeContent.whyDiagana.headingLeadingTheWayForGrowingOrganizations)}</h2>
           </div>
-          <div className="flex flex-col gap-10 reveal-stagger">
+          <div className="flex flex-col gap-8 reveal-stagger">
             {/* Item 1: Title & description on left, image on right */}
-            <div className="navy-card rounded-sm grid md:grid-cols-12 items-stretch overflow-hidden">
-              <div className="md:col-span-7 p-8 lg:p-10 flex flex-col justify-center">
-                <span className="font-mono text-xs text-navy-300 block mb-4">{t(homeContent.whyDiagana.label01TAILOREDSTRATEGY)}</span>
-                <h3 className="font-serif text-2xl mb-3 leading-snug text-white">{t(homeContent.whyDiagana.headingPracticalCounselTailoredServices)}</h3>
+            <div className="navy-card rounded-sm grid md:grid-cols-12 items-stretch overflow-hidden md:min-h-[340px]">
+              <div className="md:col-span-7 p-9 lg:p-12 flex flex-col justify-center">
+                <span className="font-mono text-xs text-navy-300 block mb-3">{t(homeContent.whyDiagana.label01TAILOREDSTRATEGY)}</span>
+                <h3 className="font-serif text-xl sm:text-2xl mb-3 leading-snug text-white">{t(homeContent.whyDiagana.headingPracticalCounselTailoredServices)}</h3>
                 <p className="text-navy-100/90 leading-relaxed text-sm sm:text-base">{t(homeContent.whyDiagana.textOurLegalServicesAreTailoredFor)}</p>
               </div>
-              <div className="md:col-span-5 min-h-[240px] md:min-h-[280px] relative overflow-hidden">
+              <div className="md:col-span-5 relative h-72 md:h-auto overflow-hidden">
                 <img
-                  src="/pacticalC.jpg"
+                  src="/img2.jpg"
                   alt={language === 'fr' ? 'Stratégie juridique et analyse technologique' : 'Tailored legal strategy and technology analysis'}
-                  className="w-full h-full object-cover"
+                  className="md:absolute md:inset-0 w-full h-full object-cover"
                 />
               </div>
             </div>
 
             {/* Item 2: Image on left, title & description on right */}
-            <div className="navy-card rounded-sm grid md:grid-cols-12 items-stretch overflow-hidden">
-              <div className="md:col-span-5 min-h-[240px] md:min-h-[280px] relative overflow-hidden order-2 md:order-1">
+            <div className="navy-card rounded-sm grid md:grid-cols-12 items-stretch overflow-hidden md:min-h-[340px]">
+              <div className="md:col-span-5 relative h-72 md:h-auto overflow-hidden order-2 md:order-1">
                 <img
-                  src="/community.jpg"
+                  src="/img5.png"
                   alt={language === 'fr' ? 'Collaboration et engagement communautaire' : 'Community collaboration and local organizations'}
-                  className="w-full h-full object-cover"
+                  className="md:absolute md:inset-0 w-full h-full object-cover object-top"
                 />
               </div>
-              <div className="md:col-span-7 p-8 lg:p-10 flex flex-col justify-center order-1 md:order-2">
-                <span className="font-mono text-xs text-navy-300 block mb-4">{t(homeContent.whyDiagana.label02PUBLICCOMMITMENT)}</span>
-                <h3 className="font-serif text-2xl mb-3 leading-snug text-white">{t(homeContent.whyDiagana.headingCommunityFocused)}</h3>
+              <div className="md:col-span-7 p-9 lg:p-12 flex flex-col justify-center order-1 md:order-2">
+                <span className="font-mono text-xs text-navy-300 block mb-3">{t(homeContent.whyDiagana.label02PUBLICCOMMITMENT)}</span>
+                <h3 className="font-serif text-xl sm:text-2xl mb-3 leading-snug text-white">{t(homeContent.whyDiagana.headingCommunityFocused)}</h3>
                 <p className="text-navy-100/90 leading-relaxed text-sm sm:text-base">{t(homeContent.whyDiagana.textDiaganaLawBelievesThatStrongLocal)}</p>
               </div>
             </div>
 
             {/* Item 3: Title & description on left, image on right */}
-            <div className="navy-card rounded-sm grid md:grid-cols-12 items-stretch overflow-hidden">
-              <div className="md:col-span-7 p-8 lg:p-10 flex flex-col justify-center">
-                <span className="font-mono text-xs text-navy-300 block mb-4">{t(homeContent.whyDiagana.label03INTERDISCIPLINARYLEADERSHIP)}</span>
-                <h3 className="font-serif text-2xl mb-3 leading-snug text-white">{t(homeContent.whyDiagana.headingWellRoundedFounder)}</h3>
-                <p className="text-navy-100/90 leading-relaxed text-sm sm:text-base mb-6">{t(homeContent.whyDiagana.textAttorneyDiaganaProvidesYouWithMore)}</p>
-                <Link href="/attorney" className="link-arrow btn-white px-5 py-3 text-sm font-semibold rounded-sm inline-flex items-center w-fit">
+            <div className="navy-card rounded-sm grid md:grid-cols-12 items-stretch overflow-hidden md:min-h-[340px]">
+              <div className="md:col-span-7 p-9 lg:p-12 flex flex-col justify-center">
+                <span className="font-mono text-xs text-navy-300 block mb-3">{t(homeContent.whyDiagana.label03INTERDISCIPLINARYLEADERSHIP)}</span>
+                <h3 className="font-serif text-xl sm:text-2xl mb-3 leading-snug text-white">{t(homeContent.whyDiagana.headingWellRoundedFounder)}</h3>
+                <p className="text-navy-100/90 leading-relaxed text-sm sm:text-base mb-5">{t(homeContent.whyDiagana.textAttorneyDiaganaProvidesYouWithMore)}</p>
+                <Link href="/attorney" className="link-arrow btn-white px-5 py-2.5 text-sm font-semibold rounded-sm inline-flex items-center w-fit">
                   {t(homeContent.whyDiagana.labelMeetTheAttorney)}<span className="arrow">→</span>
                 </Link>
               </div>
-              <div className="md:col-span-5 min-h-[240px] md:min-h-[280px] relative overflow-hidden">
+              <div className="md:col-span-5 relative h-72 md:h-auto overflow-hidden">
                 <img
-                  src="/rounded.jpg"
+                  src="/img4.png"
                   alt={language === 'fr' ? 'Leadership pluridisciplinaire en droit et affaires' : 'Interdisciplinary leadership across law and business'}
-                  className="w-full h-full object-cover"
+                  className="md:absolute md:inset-0 w-full h-full object-cover"
                 />
               </div>
             </div>
