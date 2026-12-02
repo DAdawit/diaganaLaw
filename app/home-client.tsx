@@ -43,7 +43,7 @@ export default function HomeClient() {
             <h1 className="font-serif text-4xl sm:text-5xl lg:text-[3.2rem] leading-[1.08] tracking-tight text-navy-900 hero-in hero-in-2">
               {t(homeContent.hero.title)}
             </h1>
-            <p className="mt-5 text-lg text-neutral-600 max-w-xl leading-relaxed hero-in hero-in-3">
+            <p className="mt-5 text-sm sm:text-base text-neutral-600 max-w-xl leading-relaxed hero-in hero-in-3">
               {t(homeContent.hero.description)}
             </p>
             <div className="mt-5 pt-4 border-t hr-line space-y-2.5 text-sm text-neutral-700 hero-in hero-in-3">
@@ -120,9 +120,9 @@ export default function HomeClient() {
             <div className="navy-card rounded-sm grid md:grid-cols-12 items-stretch overflow-hidden md:min-h-[340px]">
               <div className="md:col-span-5 relative h-72 md:h-auto overflow-hidden order-2 md:order-1">
                 <img
-                  src="/img5.png"
+                  src="/community.jpg"
                   alt={language === 'fr' ? 'Collaboration et engagement communautaire' : 'Community collaboration and local organizations'}
-                  className="md:absolute md:inset-0 w-full h-full object-cover object-top"
+                  className="md:absolute md:inset-0 w-full h-full object-cover"
                 />
               </div>
               <div className="md:col-span-7 p-9 lg:p-12 flex flex-col justify-center order-1 md:order-2">
@@ -144,7 +144,7 @@ export default function HomeClient() {
               </div>
               <div className="md:col-span-5 relative h-72 md:h-auto overflow-hidden">
                 <img
-                  src="/img4.png"
+                  src="/rounded.jpg"
                   alt={language === 'fr' ? 'Leadership pluridisciplinaire en droit et affaires' : 'Interdisciplinary leadership across law and business'}
                   className="md:absolute md:inset-0 w-full h-full object-cover"
                 />

@@ -8,6 +8,11 @@ export const site = {
   bookingUrl: 'https://calendly.com/',
   address: { city: 'Seattle', region: 'WA', country: 'US' },
   termsUrl: '/Terms%20and%20Privacy%20Policy.docx',
+  social: {
+    linkedin: 'https://www.linkedin.com/',
+    whatsapp: 'https://wa.me/12065550134',
+    facebook: 'https://www.facebook.com/',
+  },
 } as const;
 
 export const emailHref = `mailto:${site.email}`;
