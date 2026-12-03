@@ -4,6 +4,7 @@ import { sharedContent } from '@/content/shared';
 import { site, navigation } from '@/content/site';
 import { useT } from '@/lib/i18n';
 import LanguageSwitcher from '@/components/language-switcher';
+import { Button } from '@/components/ui/button';
 import Image from 'next/image';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
@@ -54,25 +55,26 @@ export default function Header() {
   }, [open]);
 
   const consultation = (
-    <a
-      href={site.bookingUrl}
-      target="_blank"
-      rel="noopener noreferrer"
-      onClick={() => setOpenPath(null)}
-      className="btn-primary px-4 py-2 text-sm rounded-sm"
-    >
-      {t(sharedContent.actions.bookConsultation)}
-    </a>
+    <Button asChild size="sm">
+      <a
+        href={site.bookingUrl}
+        target="_blank"
+        rel="noopener noreferrer"
+        onClick={() => setOpenPath(null)}
+      >
+        {t(sharedContent.actions.bookConsultation)}
+      </a>
+    </Button>
   );
 
   return (
     <>
       <header
         id="site-nav"
-        className={`fixed top-0 left-0 right-0 z-50 border-b backdrop-blur-xl backdrop-saturate-150 transition-[background-color,border-color,box-shadow] duration-300 ${
+        className={`fixed top-0 left-0 right-0 z-50 border-b bg-white transition-[border-color,box-shadow] duration-300 ${
           open || scrolled
-            ? 'bg-white/90 border-navy-100/80 shadow-[0_12px_32px_-18px_rgba(17,30,54,0.4),inset_0_1px_0_rgba(255,255,255,0.7)]'
-            : 'bg-white/65 border-white/60 shadow-[inset_0_1px_0_rgba(255,255,255,0.65)]'
+            ? 'border-navy-100/80 shadow-[0_12px_32px_-18px_rgba(17,30,54,0.4)]'
+            : 'border-transparent'
         }`}
       >
         <div className="max-w-8xl mx-auto px-5 sm:px-6 lg:px-12 h-14 lg:h-16 flex items-center justify-between gap-4">

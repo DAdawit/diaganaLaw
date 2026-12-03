@@ -5,6 +5,10 @@ import { contactContent } from '@/content/contact';
 import { sharedContent } from '@/content/shared';
 import { site, emailHref, locationLabel } from '@/content/site';
 import InquiryForm from '@/components/inquiry-form';
+import { Button } from '@/components/ui/button';
+import { Input } from '@/components/ui/input';
+import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
+import { Textarea } from '@/components/ui/textarea';
 import { useT } from '@/lib/i18n';
 
 export default function ContactClient() {
@@ -37,7 +41,9 @@ export default function ContactClient() {
               </svg>
               <p className="font-serif text-xl mb-2">{t(sharedContent.actions.bookConsultation)}</p>
               <p className="text-navy-100 text-sm max-w-xs mb-5">{t(contactContent.contactForm.textPickATimeDirectlyFromThe)}</p>
-              <span className="btn-white px-6 py-2.5 text-sm font-medium rounded-sm">{t(contactContent.contactForm.labelOpenCalendly)}</span>
+              <Button asChild variant="white" className="px-6 py-2.5">
+                <span>{t(contactContent.contactForm.labelOpenCalendly)}</span>
+              </Button>
             </div>
           </a>
         </div>
@@ -48,31 +54,35 @@ export default function ContactClient() {
             <div className="grid sm:grid-cols-2 gap-6">
               <div>
                 <label htmlFor="name" className="block text-sm mb-2 text-neutral-700 font-medium">{t(sharedContent.forms.fullName)}</label>
-                <input type="text" id="name" name="name" required className="field w-full px-4 py-3 text-base border hr-line rounded-sm" />
+                <Input type="text" id="name" name="name" required />
               </div>
               <div>
                 <label htmlFor="email" className="block text-sm mb-2 text-neutral-700 font-medium">{t(sharedContent.forms.email)}</label>
-                <input type="email" id="email" name="email" required className="field w-full px-4 py-3 text-base border hr-line rounded-sm" />
+                <Input type="email" id="email" name="email" required />
               </div>
             </div>
 
             <div>
               <label htmlFor="org-type" className="block text-sm mb-2 text-neutral-700 font-medium">{t(contactContent.contactForm.labelOrganizationType)}</label>
-              <select id="org-type" name="org-type" className="field w-full px-4 py-3 text-base border hr-line rounded-sm">
-                <option value="">{t(contactContent.contactForm.optionSelectOne)}</option>
-                <option value="tech-business">{t(contactContent.contactForm.optionTechnologyGrowthCompany)}</option>
-                <option value="public-agency">{t(contactContent.contactForm.optionPublicAgencyMunicipality)}</option>
-                <option value="individual">{t(contactContent.contactForm.optionIndividual)}</option>
-                <option value="other">{t(contactContent.contactForm.optionOther)}</option>
-              </select>
+              <Select name="org-type">
+                <SelectTrigger id="org-type">
+                  <SelectValue placeholder={t(contactContent.contactForm.optionSelectOne)} />
+                </SelectTrigger>
+                <SelectContent>
+                  <SelectItem value="tech-business">{t(contactContent.contactForm.optionTechnologyGrowthCompany)}</SelectItem>
+                  <SelectItem value="public-agency">{t(contactContent.contactForm.optionPublicAgencyMunicipality)}</SelectItem>
+                  <SelectItem value="individual">{t(contactContent.contactForm.optionIndividual)}</SelectItem>
+                  <SelectItem value="other">{t(contactContent.contactForm.optionOther)}</SelectItem>
+                </SelectContent>
+              </Select>
             </div>
 
             <div>
               <label htmlFor="details" className="block text-sm mb-2 text-neutral-700 font-medium">{t(contactContent.contactForm.labelBrieflyWhatDoYouNeedHelp)}</label>
-              <textarea id="details" name="details" rows={5} className="field w-full px-4 py-3 text-base border hr-line resize-none rounded-sm" placeholder={t(sharedContent.forms.confidentialityPlaceholder)}></textarea>
+              <Textarea id="details" name="details" rows={5} placeholder={t(sharedContent.forms.confidentialityPlaceholder)} />
             </div>
 
-            <button type="submit" className="btn-primary px-8 py-3.5 text-sm rounded-sm w-fit">{t(contactContent.contactForm.labelSendMessage)}</button>
+            <Button type="submit" size="lg" className="w-fit">{t(contactContent.contactForm.labelSendMessage)}</Button>
           </InquiryForm>
 
           <div className="mt-8 grid sm:grid-cols-2 md:grid-cols-1 xl:grid-cols-2 gap-4 text-sm text-neutral-700">

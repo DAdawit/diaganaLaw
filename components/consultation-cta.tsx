@@ -2,6 +2,7 @@
 
 import { site } from '@/content/site';
 import { sharedContent } from '@/content/shared';
+import { Button } from '@/components/ui/button';
 import { useT, type Localized } from '@/lib/i18n';
 
 export default function ConsultationCta({ content }: { content: { title: Localized<string>; description: Localized<string> } }) {
@@ -15,9 +16,11 @@ export default function ConsultationCta({ content }: { content: { title: Localiz
           <h2 className="mb-3 font-serif text-2xl leading-snug text-navy-900 sm:text-3xl">{t(content.title)}</h2>
           <p className="leading-relaxed text-neutral-600">{t(content.description)}</p>
         </div>
-        <a href={site.bookingUrl} target="_blank" rel="noopener noreferrer" className="btn-primary w-fit shrink-0 rounded-sm px-8 py-4 text-base font-medium">
-          {t(sharedContent.actions.bookConsultation)}
-        </a>
+        <Button asChild size="xl" className="w-fit shrink-0">
+          <a href={site.bookingUrl} target="_blank" rel="noopener noreferrer">
+            {t(sharedContent.actions.bookConsultation)}
+          </a>
+        </Button>
       </div>
     </section>
   );

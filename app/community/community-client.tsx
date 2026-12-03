@@ -4,6 +4,9 @@ import PageHero from '@/components/page-hero';
 import { communityContent } from '@/content/community';
 import { sharedContent } from '@/content/shared';
 import InquiryForm from '@/components/inquiry-form';
+import { Button } from '@/components/ui/button';
+import { Input } from '@/components/ui/input';
+import { Textarea } from '@/components/ui/textarea';
 import { useT } from '@/lib/i18n';
 
 export default function CommunityClient() {
@@ -169,18 +172,18 @@ export default function CommunityClient() {
                 <div className="grid sm:grid-cols-2 gap-6">
                   <div>
                     <label htmlFor="lb-name" className="block text-sm mb-2 text-neutral-700 font-medium">{t(sharedContent.forms.fullName)}</label>
-                    <input type="text" id="lb-name" name="name" required className="field w-full px-4 py-3 text-base border hr-line rounded-sm" />
+                    <Input type="text" id="lb-name" name="name" required />
                   </div>
                   <div>
                     <label htmlFor="lb-email" className="block text-sm mb-2 text-neutral-700 font-medium">{t(sharedContent.forms.email)}</label>
-                    <input type="email" id="lb-email" name="email" required className="field w-full px-4 py-3 text-base border hr-line rounded-sm" />
+                    <Input type="email" id="lb-email" name="email" required />
                   </div>
                 </div>
                 <div>
                   <label htmlFor="lb-details" className="block text-sm mb-2 text-neutral-700 font-medium">{t(communityContent.requestForm.labelBriefDescriptionOfYourSituation)}</label>
-                  <textarea id="lb-details" name="details" rows={5} className="field w-full px-4 py-3 text-base border hr-line resize-none rounded-sm" placeholder={t(sharedContent.forms.confidentialityPlaceholder)}></textarea>
+                  <Textarea id="lb-details" name="details" rows={5} placeholder={t(sharedContent.forms.confidentialityPlaceholder)} />
                 </div>
-                <button type="submit" className="btn-primary px-8 py-3.5 text-sm rounded-sm w-fit">{t(communityContent.requestForm.labelRequestEstatePlanningConsideration)}</button>
+                <Button type="submit" size="lg" className="w-fit">{t(communityContent.requestForm.labelRequestEstatePlanningConsideration)}</Button>
               </InquiryForm>
             </div>
           </div>

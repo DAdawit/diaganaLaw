@@ -2,6 +2,8 @@
 
 import ConsultationCta from '@/components/consultation-cta';
 import ServiceIcon from '@/components/service-icon';
+import { Badge } from '@/components/ui/badge';
+import { Button } from '@/components/ui/button';
 import { insightsContent } from '@/content/insights';
 import { useT } from '@/lib/i18n';
 import Link from 'next/link';
@@ -47,7 +49,7 @@ export default function InsightDetailClient({ slug }: { slug: string }) {
             <div className="flex flex-wrap items-center gap-3 text-xs text-neutral-500">
               <span className="font-medium text-navy-900">{t(insightsContent.articles.labelSubstantiveArticle)}</span>
               <span aria-hidden="true">•</span>
-              <span className="tag-pill text-xs">{t(article.category)}</span>
+              <Badge className="text-xs">{t(article.category)}</Badge>
             </div>
           </div>
 
@@ -58,12 +60,11 @@ export default function InsightDetailClient({ slug }: { slug: string }) {
           </article>
 
           <div className="mt-14 pt-8 border-t hr-line">
-            <Link
-              href="/insights"
-              className="btn-outline px-6 py-3 text-sm rounded-sm inline-flex items-center"
-            >
-              {t(insightsContent.articles.labelBackToInsights)}
-            </Link>
+            <Button asChild variant="outline">
+              <Link href="/insights">
+                {t(insightsContent.articles.labelBackToInsights)}
+              </Link>
+            </Button>
           </div>
         </div>
       </section>

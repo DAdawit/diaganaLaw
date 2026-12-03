@@ -1,6 +1,8 @@
 'use client';
 
 import ConsultationCta from '@/components/consultation-cta';
+import { Badge } from '@/components/ui/badge';
+import { Button } from '@/components/ui/button';
 import { homeContent } from '@/content/home';
 import { sharedContent } from '@/content/shared';
 import { site } from '@/content/site';
@@ -52,26 +54,34 @@ export default function HomeClient() {
                 {experienceLinks.map((item, idx) => (
                   <span key={item.href} className="inline-flex items-center gap-1.5">
                     {idx > 0 && <span className="text-navy-300">•</span>}
-                    <Link href={item.href} className="tag-pill">
-                      {t(item.label)}
-                    </Link>
+                    <Badge variant="gold" asChild>
+                      <Link href={item.href}>
+                        {t(item.label)}
+                      </Link>
+                    </Badge>
                   </span>
                 ))}
               </div>
               <div className="flex flex-wrap items-center gap-1.5">
                 <span className="font-semibold text-navy-900 mr-1">{t(homeContent.hero.labelCredentials)}</span>
-                <Link href="/attorney" className="tag-pill font-mono text-xs">
-                  {credentialsChip}
-                </Link>
+                <Badge variant="gold" asChild className="font-mono text-xs">
+                  <Link href="/attorney">
+                    {credentialsChip}
+                  </Link>
+                </Badge>
               </div>
             </div>
             <div className="mt-8 flex flex-wrap gap-4 hero-in hero-in-4">
-              <a href={site.bookingUrl} target="_blank" rel="noopener noreferrer" className="btn-primary px-7 py-3.5 text-sm rounded-sm">
-                {t(sharedContent.actions.bookConsultation)}
-              </a>
-              <Link href="/services" className="btn-outline px-7 py-3.5 text-sm rounded-sm">
-                {t(homeContent.hero.labelExploreServices)}
-              </Link>
+              <Button asChild size="lg">
+                <a href={site.bookingUrl} target="_blank" rel="noopener noreferrer">
+                  {t(sharedContent.actions.bookConsultation)}
+                </a>
+              </Button>
+              <Button asChild variant="outline" size="lg">
+                <Link href="/services">
+                  {t(homeContent.hero.labelExploreServices)}
+                </Link>
+              </Button>
             </div>
           </div>
           <div className="lg:col-span-6">
@@ -138,9 +148,11 @@ export default function HomeClient() {
                 <span className="font-mono text-xs text-navy-300 block mb-3">{t(homeContent.whyDiagana.label03INTERDISCIPLINARYLEADERSHIP)}</span>
                 <h3 className="font-serif text-xl sm:text-2xl mb-3 leading-snug text-white">{t(homeContent.whyDiagana.headingWellRoundedFounder)}</h3>
                 <p className="text-navy-100/90 leading-relaxed text-sm sm:text-base mb-5">{t(homeContent.whyDiagana.textAttorneyDiaganaProvidesYouWithMore)}</p>
-                <Link href="/attorney" className="link-arrow btn-white px-5 py-2.5 text-sm font-semibold rounded-sm inline-flex items-center w-fit">
-                  {t(homeContent.whyDiagana.labelMeetTheAttorney)}<span className="arrow">→</span>
-                </Link>
+                <Button asChild variant="white" size="sm" className="font-semibold w-fit">
+                  <Link href="/attorney" className="link-arrow">
+                    {t(homeContent.whyDiagana.labelMeetTheAttorney)}<span className="arrow">→</span>
+                  </Link>
+                </Button>
               </div>
               <div className="md:col-span-5 relative h-72 md:h-auto overflow-hidden">
                 <img
