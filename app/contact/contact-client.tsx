@@ -109,10 +109,12 @@ export default function ContactClient() {
         </div>
       </section>
 
-      <section className="relative overflow-hidden border-t border-navy-700 inner-page-hero text-white reveal">
-        <div className="max-w-8xl mx-auto px-6 lg:px-12 py-20 text-center relative z-10">
-          <h2 className="font-serif text-2xl sm:text-3xl mb-4">{t(contactContent.closing.title)}</h2>
-          <p className="text-navy-100 max-w-xl mx-auto leading-relaxed">{t(contactContent.closing.description)}</p>
+      <section className="relative overflow-hidden border-y hr-line bg-navy-50/80 bg-grid-light text-navy-900 reveal">
+        <div className="pointer-events-none absolute -right-24 -top-40 h-96 w-96 rounded-full border border-navy-200/80" />
+        <div className="pointer-events-none absolute -right-8 -top-24 h-64 w-64 rounded-full border border-navy-200/60" />
+        <div className="relative z-10 max-w-8xl mx-auto px-6 lg:px-12 py-20 text-center">
+          <h2 className="font-serif text-2xl sm:text-3xl mb-4 text-navy-900">{t(contactContent.closing.title)}</h2>
+          <p className="text-neutral-600 max-w-xl mx-auto leading-relaxed">{t(contactContent.closing.description)}</p>
         </div>
       </section>
     </main>
