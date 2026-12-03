@@ -45,7 +45,7 @@ export default function HomeClient() {
             <h1 className="font-serif text-4xl sm:text-5xl lg:text-[3.2rem] leading-[1.08] tracking-tight text-navy-900 hero-in hero-in-2">
               {t(homeContent.hero.title)}
             </h1>
-            <p className="mt-5 text-sm sm:text-base text-neutral-600 max-w-xl leading-relaxed hero-in hero-in-3">
+            <p className="mt-5 text-xs sm:text-sm text-neutral-600 max-w-xl leading-relaxed hero-in hero-in-3">
               {t(homeContent.hero.description)}
             </p>
             <div className="mt-5 pt-4 border-t hr-line space-y-2.5 text-sm text-neutral-700 hero-in hero-in-3">

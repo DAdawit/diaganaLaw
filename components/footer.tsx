@@ -22,7 +22,7 @@ export default function Footer() {
   };
 
   const linkClass =
-    'group inline-flex items-center gap-2.5 text-white/70 hover:text-white transition-colors duration-200';
+    'group inline-flex items-center gap-2.5 text-neutral-200 hover:text-white transition-colors duration-200';
   const iconClass =
     'text-navy-300 group-hover:text-white group-hover:scale-110 transition-all duration-200 shrink-0';
   const labelClass =
@@ -46,7 +46,7 @@ export default function Footer() {
               className="h-14 w-auto object-contain object-left"
             />
           </Link>
-          <p className="mt-5 max-w-sm text-sm leading-relaxed text-white/65">
+          <p className="mt-5 max-w-sm text-sm leading-relaxed text-neutral-200">
             {t(sharedContent.footer.textTechnologyLawAIGovernanceCybersecurityTechnology)}
           </p>
           <ul className="mt-6 space-y-3 text-sm">
@@ -97,7 +97,7 @@ export default function Footer() {
 
           <div className="order-1 grid gap-x-8 gap-y-10 text-sm sm:grid-cols-2 lg:col-span-8 lg:order-2 xl:grid-cols-3">
             <div>
-            <p className="eyebrow !font-bold text-navy-300 mb-5">
+            <p className="eyebrow !font-bold text-neutral-200 mb-5">
               {t(sharedContent.footer.textSite)}
             </p>
             <ul className="space-y-3">
@@ -128,7 +128,7 @@ export default function Footer() {
           </div>
 
           <div>
-            <p className="eyebrow !font-bold text-navy-300 mb-5">
+            <p className="eyebrow !font-bold text-neutral-200 mb-5">
               {t(sharedContent.footer.textPractice)}
             </p>
             <ul className="space-y-3">
@@ -146,14 +146,14 @@ export default function Footer() {
           </div>
 
           <div>
-            <p className="eyebrow !font-bold text-navy-300 mb-5">
+            <p className="eyebrow !font-bold text-neutral-200 mb-5">
               {t(sharedContent.footer.textContact)}
             </p>
-            <ul className="space-y-3 text-white/70">
+            <ul className="space-y-3 text-neutral-200">
               <li>
                 <a
                   href={emailHref}
-                  className="group inline-flex items-center gap-2.5 text-white/70 hover:text-white transition-colors duration-200 break-all"
+                  className="group inline-flex items-center gap-2.5 text-neutral-200 hover:text-white transition-colors duration-200 break-all"
                 >
                   <svg
                     className={`w-4 h-4 ${iconClass}`}
@@ -175,7 +175,7 @@ export default function Footer() {
               <li>
                 <a
                   href={site.phone.href}
-                  className="group inline-flex items-center gap-2.5 text-white/70 hover:text-white transition-colors duration-200"
+                  className="group inline-flex items-center gap-2.5 text-neutral-200 hover:text-white transition-colors duration-200"
                 >
                   <svg
                     className={`w-4 h-4 ${iconClass}`}
@@ -194,7 +194,7 @@ export default function Footer() {
                   <span className={labelClass}>{site.phone.label}</span>
                 </a>
               </li>
-              <li className="inline-flex items-center gap-2.5 text-white/70">
+              <li className="inline-flex items-center gap-2.5 text-neutral-200">
                 <svg
                   className="w-4 h-4 text-navy-300 shrink-0"
                   fill="none"
@@ -256,7 +256,7 @@ export default function Footer() {
           </div>
         </div>
         </div>
-        <div className="mt-12 flex flex-col gap-3 border-t border-white/10 pt-6 text-xs text-white/45 sm:flex-row sm:items-center sm:justify-between">
+        <div className="mt-12 flex flex-col gap-3 border-t border-white/10 pt-6 text-xs text-neutral-200 sm:flex-row sm:items-center sm:justify-between">
           <p id="legal-disclaimer" className="max-w-3xl leading-relaxed">
             {t(sharedContent.footer.textInformationProvidedOnThisWebsiteIs)}
           </p>
